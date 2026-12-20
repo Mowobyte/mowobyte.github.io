@@ -126,6 +126,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     addEventListener('DOMContentLoaded',go);document.fonts&&document.fonts.ready.then(go);addEventListener('load',go)}
 }
 </script>
+<script data-goatcounter="https://mowobyte.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header>
@@ -395,6 +396,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.clientWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   document.getElementById('prev').addEventListener('click',()=>step(-1));
   document.getElementById('next').addEventListener('click',()=>step(1));
+  addEventListener('click',e=>{const a=e.target.closest('a[download]');if(!a)return;const n=a.getAttribute('href').split('/').pop();try{window.goatcounter?.count?.({path:'download/'+n,title:n,event:true})}catch(_){}});
   g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
 </script>
