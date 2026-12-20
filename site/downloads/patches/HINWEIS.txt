@@ -1,0 +1,20 @@
+N64 SRAM-Save-Patches
+Copyright (c) 2026 Mowobyte
+
+Rechtlicher Hinweis
+
+- Dies ist ein inoffizielles Fan-Projekt. Es steht in keiner Verbindung zu
+  Nintendo, Electronic Arts (EA), Midway oder Atari und wird von ihnen weder
+  unterstützt noch geprüft.
+- "Nintendo 64" ist eine Marke von Nintendo. "FIFA: Road to World Cup 98" und
+  "San Francisco Rush: Extreme Racing" sowie alle zugehörigen Namen und Marken
+  gehören ihren jeweiligen Rechteinhabern.
+- Die Patches enthalten keine ROM. Zum Anwenden wird eine eigene, rechtmäßig
+  erstellte Kopie des Originalspiels benötigt. ROMs werden hier nicht
+  angeboten und nicht weitergegeben.
+- Die Patches sind kostenlos und dürfen unverändert und kostenlos
+  weitergegeben werden. Verkauf, auch als gepatchte ROM oder auf Modulen,
+  ist nicht gestattet.
+- Nutzung auf eigene Gefahr. Die Patches werden ohne jede Gewährleistung
+  bereitgestellt, so wie sie sind. Vor dem Patchen eine Sicherung der
+  eigenen ROM und der Spielstände anlegen.

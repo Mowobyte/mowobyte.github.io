@@ -164,9 +164,9 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       <div><strong>MIT</strong>Lizenz, mit Quellcode</div>
     </div>
     <div class="dl">
-      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/Testbild_PAL.z64">Testbild PAL.z64<small>ROM, 144 KB</small></a>
-      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/Diagnose.z64">Diagnose.z64<small>ROM, 128 KB</small></a>
-      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/N64_PAL_Testbild_Quellcode.zip">Quellcode<small>ZIP mit Testbild- und Diagnose-Quellcode, 9 KB</small></a>
+      <a download class="btn" href="downloads/testbild/Testbild_PAL.z64">Testbild PAL.z64<small>ROM, 144 KB</small></a>
+      <a download class="btn" href="downloads/testbild/Diagnose.z64">Diagnose.z64<small>ROM, 128 KB</small></a>
+      <a download class="btn" href="downloads/testbild/N64_PAL_Testbild_Quellcode.zip">Quellcode<small>ZIP mit Testbild- und Diagnose-Quellcode, 9 KB</small></a>
     </div>
    </div>
    <figure><div class="shot"><img src="img/testbilder.png" alt="Übersicht der Testbilder: Universal-Testbild, Farbbalken, Graustufen, Gitter, Schärfe und Overscan" loading="lazy"></div><figcaption>Übersicht der Testbilder, aufgenommen im Emulator ares.</figcaption></figure>
@@ -222,8 +222,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       <div><strong>PAL</strong>läuft auch auf NTSC</div>
     </div>
     <div class="dl">
-      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/ackerglueck64-v0.9.7/ackerglueck64.z64">ackerglueck64.z64<small>ROM, 880 KB, EEPROM 16K</small></a>
-      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/ackerglueck64-v0.9.7/LICENSE.txt">Nutzungsbedingungen<small>LICENSE.txt</small></a>
+      <a download class="btn" href="downloads/ackerglueck/ackerglueck64.z64">ackerglueck64.z64<small>ROM, 880 KB, EEPROM 16K</small></a>
+      <a download class="btn" href="downloads/ackerglueck/LICENSE.txt">Nutzungsbedingungen<small>LICENSE.txt</small></a>
     </div>
     <p class="note">SHA-256: <code>fb1303670d4125eefafca2baa9fabb217a907b111826a96fa53dcd5b4558d593</code></p>
    </div>
@@ -302,7 +302,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
    <p class="note" style="margin:12px 0 0">Die FIFA-ROM bleibt 12 MB groß. Speichertyp SRAM 256 Kbit (32 KB), im Header als Advanced Homebrew Header markiert; wird das nicht erkannt, von Hand SRAM 32K einstellen.</p>
   </div>
 
-  <div class="dl"><a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/sram-patches-2026-12-20/N64_SRAM-Save-Patches.zip">Alle Patches als ZIP<small>4 Patches mit HINWEIS.txt und BESCHREIBUNG.md, 9 KB</small></a></div>
+  <div class="dl"><a download class="btn" href="downloads/patches/N64_SRAM-Save-Patches.zip">Alle Patches als ZIP<small>4 Patches mit HINWEIS.txt und BESCHREIBUNG.md, 9 KB</small></a></div>
   <h3 style="margin:28px 0 12px">So wird gepatcht</h3>
   <ol class="steps">
    <li><b>1</b>Rom Patcher JS öffnen (<a href="https://www.marcrobledo.com/RomPatcher.js/">marcrobledo.com/RomPatcher.js</a>) oder Flips verwenden.</li>
@@ -353,7 +353,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     ["San Francisco Rush (PAL)","E064962A",".z64","64E2EEE3","SF_Rush_PAL_SRAM-Save_z64.bps","Patch für .z64"],
     ["FIFA: Road to World Cup 98 (PAL)","2D49F99A",".n64","604F108E","FIFA98_PAL_SRAM-Save_n64.bps","Patch für .n64"],
     ["FIFA: Road to World Cup 98 (PAL)","137CB3CC",".z64","8BC5CEC4","FIFA98_PAL_SRAM-Save_z64.bps","Patch für .z64"]];
-  document.getElementById('crc').innerHTML=crc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a class="btn sm" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/sram-patches-2026-12-20/${r[4]}">${r[5]}</a></td></td></tr>`).join('');
+  document.getElementById('crc').innerHTML=crc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a download class="btn sm" href="downloads/patches/${r[4]}">${r[5]}</a></td></td></tr>`).join('');
   const g=document.getElementById('gal');
   const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.clientWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   document.getElementById('prev').addEventListener('click',()=>step(-1));
