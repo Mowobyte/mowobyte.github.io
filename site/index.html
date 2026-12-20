@@ -96,7 +96,6 @@ th{font-weight:700}
 footer{background:#14161f;color:#cfd3e0}
 footer h3{color:#fff}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-.blank{display:inline-block;border-bottom:2px dashed #6d7388;min-width:12ch;color:#8f95aa}
 .draft{background:var(--yel);color:#14161f;font-weight:500;text-align:center;padding:8px 16px;font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style>
@@ -214,7 +213,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   <div class="grid2">
    <div>
     <p class="lead">Ackerglück 64 ist ein kostenloses Hof- und Anbauspiel für den Nintendo 64 in echtem 3D. Acker bestellen, Radieschen bis Kürbisse ernten, Hühner halten, angeln, Kräuter sammeln, den Hof mit Zäunen und Sprinklern ausbauen und die Hofkatze streicheln.</p>
-    <p>Komplett selbst gemacht, alle Modelle, Texturen, Musik und Töne, auf Deutsch und auf echter PAL-Hardware getestet. Einfach <code>ackerglueck64.z64</code> auf ein Flashcart kopieren und losspielen.</p>
+    <p>Komplett selbst gemacht, alle Modelle, Texturen, Musik und Töne, auf Deutsch und auf echter PAL-Hardware getestet. Einfach <code>ackerglueck64.z64</code> auf eine Flashcart kopieren und losspielen.</p>
     <div class="facts">
       <div><strong>5</strong>Pflanzenarten</div>
       <div><strong>~10 Min.</strong>pro Spieltag</div>
@@ -267,7 +266,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   </div>
   <div class="box" style="margin-top:4px">
    <h3>Installation</h3>
-   <p>ROM auf die SD-Karte des Flashcarts kopieren (z. B. SummerCart64, EverDrive 64, 64drive) und im Menü starten. Liest das Flashcart den Speichertyp nicht aus der ROM, EEPROM 16K einstellen. Im Emulator ares ab Version 148 unter Settings &gt; Boot &gt; Prefer Region „PAL“ wählen; ältere Emulatoren wie Project64 oder mupen64plus bleiben bei neuen Homebrew-Spielen oft hängen.</p>
+   <p>ROM auf die SD-Karte der Flashcart kopieren (z. B. SummerCart64, EverDrive 64, 64drive) und im Menü starten. Liest die Flashcart den Speichertyp nicht aus der ROM, EEPROM 16K einstellen. Im Emulator ares ab Version 148 unter Settings &gt; Boot &gt; Prefer Region „PAL“ wählen; ältere Emulatoren wie Project64 oder mupen64plus bleiben bei neuen Homebrew-Spielen oft hängen.</p>
    <p class="note" style="margin:0">Kostenlos herunterladen, spielen und unverändert weitergeben, aber nicht verkaufen. Quellcode, Grafik, Musik und Töne: alle Rechte vorbehalten. Enthält libdragon (Unlicense) und tiny3d (MIT, © 2023 Max Bebök).</p>
   </div>
  </div>
@@ -305,10 +304,10 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   <div class="dl"><a download class="btn" href="downloads/patches/N64_SRAM-Save-Patches.zip">Alle Patches als ZIP<small>4 Patches mit HINWEIS.txt und BESCHREIBUNG.md, 9 KB</small></a></div>
   <h3 style="margin:28px 0 12px">So wird gepatcht</h3>
   <ol class="steps">
-   <li><b>1</b>Rom Patcher JS öffnen (<a href="https://www.marcrobledo.com/RomPatcher.js/">marcrobledo.com/RomPatcher.js</a>) oder Flips verwenden.</li>
+   <li><b>1</b>Rom Patcher JS öffnen (<a href="https://www.marcrobledo.com/RomPatcher.js/" target="_blank" rel="noopener">marcrobledo.com/RomPatcher.js</a>) oder Flips verwenden.</li>
    <li><b>2</b>Eigene ROM auswählen und prüfen, dass die CRC32 zur Tabelle passt.</li>
    <li><b>3</b>Den passenden <code>.bps</code>-Patch auswählen und anwenden.</li>
-   <li><b>4</b>Die gepatchte ROM im Emulator oder auf dem Flashcart starten. Beim ersten Start wird das Pak leer formatiert.</li>
+   <li><b>4</b>Die gepatchte ROM im Emulator oder auf der Flashcart starten. Beim ersten Start wird das Pak leer formatiert.</li>
   </ol>
 
   <details class="box" style="margin-top:20px">
@@ -337,8 +336,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
    <p>„Nintendo 64“ ist eine Marke von Nintendo. Alle Projekte auf dieser Seite sind inoffizielle Fan-Projekte und stehen in keiner Verbindung zu Nintendo.</p>
   </div>
   <div>
-   <h3>Impressum und Kontakt</h3>
-   <p>Name und Anschrift: <span class="blank">noch eintragen</span><br>Kontakt: <span class="blank">noch eintragen</span></p>
+   <h3>Lizenzen</h3>
+   <p>N64 PAL Testbild: MIT. Ackerglück 64: kostenlos, nicht verkaufen. SRAM-Patches: kostenlos, ohne ROM.</p>
    <p class="note" style="color:#8f95aa">© 2026 Mowobyte</p>
   </div>
  </div>
@@ -346,7 +345,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
 
 <script>
 {
-  const plants=[["Radieschen",3,""],["Möhre",5,""],["Tomate",6,"dann alle 3 Tage"],["Kürbis",8,""],["Erdbeere",5,"dann alle 2 Tage"]];
+  const plants=[["Radieschen",3,""],["Möhre",5,""],["Erdbeere",5,"dann alle 2 Tage"],["Tomate",6,"dann alle 3 Tage"],["Kürbis",8,""]];
   document.getElementById('plants').innerHTML=plants.map(([n,d,x])=>`<div><b>${n}</b><p><span style="width:${d*9}%"></span><em>${d} Tage${x?', '+x:''}</em></p></div>`).join('');
   const crc=[
     ["San Francisco Rush (PAL)","78CD03C9",".n64","3B2B4AB3","SF_Rush_PAL_SRAM-Save_n64.bps","Patch für .n64"],
