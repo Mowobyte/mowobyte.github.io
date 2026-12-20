@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mowobyte N64-Homebrew</title>
+<meta name="claude:search" content="Deutsche Webseite für Nintendo-64-Homebrew: eine PAL-Testbild-ROM, das Hof- und Anbauspiel Ackerglück 64 und SRAM-Save-Patches für zwei PAL-Spiele. Besucher lesen Beschreibungen, Steuerung, Installation und Lizenzen und finden Downloads. Kräftiges Blau, Rot, Gelb und Grün wie ein 90er-Jahre-Konsolenkarton, mit einem gezeichneten Röhrenfernseher, der das Testbild zeigt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12141c);--ink:light-dark(#14161f,#eef0f6);--soft:light-dark(#4a4f60,#b4b9c8);
+--panel:light-dark(#f1f2f6,#1b1e2a);--line:light-dark(#d9dbe3,#2c3040);
+--blue:#1d3fb8;--blue2:#0f2470;--red:#e2231a;--yel:#ffc915;--grn:#139a43;
+--field:light-dark(#1d3fb8,#0f1a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,50px)}
+h3{font-size:20px;line-height:1.2;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px}
+
+/* Kopf */
+header{background:var(--field);color:#fff}
+nav{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{display:grid;grid-template-columns:1fr 1fr;width:26px;height:26px;gap:2px;transform:rotate(45deg)}
+.logo i b{display:block}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{text-decoration:none;font-weight:500;padding:10px 2px;opacity:.9}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:18px}
+.hero p{font-size:18px;color:#dfe5ff}
+.tested{display:inline-flex;gap:10px;align-items:center;background:#fff;color:#14161f;font-weight:700;border-radius:40px;padding:8px 16px 8px 8px;margin-top:8px}
+.tested b{background:var(--grn);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips a{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--blue2);border-radius:10px;padding:10px 14px;font-weight:500;min-height:44px}
+.chips a span{width:12px;height:12px;border-radius:3px}
+.tv{width:100%}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.tv{max-width:560px;margin:0 auto}}
+
+/* Projekte */
+.proj{border-top:10px solid var(--c)}
+.head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:700;border-radius:6px;padding:3px 10px;font-size:14px;margin-bottom:12px}
+.tag.y{color:#14161f}
+.lead{font-size:19px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.shot{background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.shot img{width:100%;image-rendering:pixelated}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 24px}
+.facts div{font-size:14px;color:var(--soft)}
+.facts strong{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.box{background:var(--panel);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.box ul,.box ol{margin:0;padding-left:20px}
+.box li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.keys td:first-child{font-weight:700;white-space:nowrap}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.btn{display:inline-block;font-weight:700;border:2px solid var(--c);background:var(--c);color:#fff;border-radius:10px;padding:10px 16px;min-height:48px;text-decoration:none}
+.btn small{display:block;font-weight:400;opacity:.9;font-size:13px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#patches .btn{color:#14161f}
+.btn.sm{padding:8px 12px;min-height:44px;font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gallery figure{flex:0 0 min(78%,420px);scroll-snap-align:start}
+.gbtn{display:flex;gap:8px;margin-top:10px}
+.gbtn button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:20px}
+.gbtn button:focus-visible{outline:3px solid var(--yel)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.steps li{background:var(--panel);border-radius:12px;padding:16px 18px;border-left:6px solid var(--c)}
+.steps li b{display:block;font-size:28px;font-weight:900;color:var(--c);line-height:1}
+.plants{display:grid;gap:8px;margin-top:6px}
+.plants div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.plants p{display:flex;align-items:center;gap:8px;margin:0;flex-wrap:wrap}
+.plants span{height:16px;border-radius:4px;background:var(--grn);display:block}
+.plants em{font-style:normal;color:var(--soft);font-size:14px}
+.crc td:nth-child(2),.crc td:nth-child(4){font-family:ui-monospace,Consolas,monospace}
+.legal{background:var(--panel);border-left:6px solid var(--red);border-radius:12px;padding:18px 22px}
+footer{background:#14161f;color:#cfd3e0}
+footer h3{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.blank{display:inline-block;border-bottom:2px dashed #6d7388;min-width:12ch;color:#8f95aa}
+.draft{background:var(--yel);color:#14161f;font-weight:500;text-align:center;padding:8px 16px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="#top"><i><b style="background:var(--red)"></b><b style="background:var(--yel)"></b><b style="background:var(--grn)"></b><b style="background:#fff"></b></i>Mowobyte</a>
+    <div class="links">
+      <a href="#testbild">Testbild</a>
+      <a href="#ackerglueck">Ackerglück 64</a>
+      <a href="#patches">SRAM-Patches</a>
+      <a href="#rechtliches">Rechtliches</a>
+    </div>
+  </nav>
+  <div class="hero" id="top">
+    <div>
+      <h1>Homebrew für den Nintendo 64 in PAL</h1>
+      <p>Eine Testbild-ROM zum Einstellen von Röhrenfernseher und Scaler, ein gemütliches Hofspiel in echtem 3D und Patches, die zwei Klassikern das Speichern ohne Controller Pak beibringen. Alles kostenlos, alles für Flashcarts.</p>
+      <span class="tested"><b>✓</b>Getestet auf echter N64 PAL mit SummerCart64</span>
+      <div class="chips">
+        <a href="#testbild"><span style="background:var(--red)"></span>N64 PAL Testbild</a>
+        <a href="#ackerglueck"><span style="background:var(--grn)"></span>Ackerglück 64</a>
+        <a href="#patches"><span style="background:var(--yel)"></span>SRAM-Save-Patches</a>
+      </div>
+    </div>
+    <svg class="tv" viewBox="0 0 600 470" role="img" aria-label="Röhrenfernseher, der das N64 PAL Testbild zeigt">
+      <defs>
+        <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d47"/><stop offset="1" stop-color="#1d1f26"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <clipPath id="scr"><rect x="62" y="52" width="380" height="290" rx="34"/></clipPath>
+      </defs>
+      <ellipse cx="300" cy="452" rx="270" ry="16" fill="#000" opacity=".28"/>
+      <rect x="150" y="404" width="300" height="34" rx="6" fill="#16181e"/>
+      <rect x="24" y="16" width="552" height="396" rx="30" fill="url(#cab)"/>
+      <rect x="24" y="16" width="552" height="10" rx="5" fill="#fff" opacity=".12"/>
+      <rect x="46" y="38" width="412" height="318" rx="40" fill="#0c0d10"/>
+      <g clip-path="url(#scr)"><image href="img/testbild.png" x="40" y="44" width="424" height="306" preserveAspectRatio="xMidYMid slice"/><rect x="62" y="52" width="380" height="290" fill="url(#glass)"/></g>
+      <rect x="482" y="60" width="72" height="210" rx="10" fill="#14161c"/>
+      <circle cx="518" cy="100" r="20" fill="#5b5f6b"/><circle cx="518" cy="100" r="20" fill="none" stroke="#7c818f" stroke-width="2"/>
+      <circle cx="518" cy="160" r="14" fill="#5b5f6b"/>
+      <g stroke="#2b2e38" stroke-width="3"><line x1="494" y1="206" x2="542" y2="206"/><line x1="494" y1="218" x2="542" y2="218"/><line x1="494" y1="230" x2="542" y2="230"/><line x1="494" y1="242" x2="542" y2="242"/><line x1="494" y1="254" x2="542" y2="254"/></g>
+      <circle cx="518" cy="310" r="7" fill="#e2231a"/><circle cx="518" cy="310" r="3" fill="#ff8a80"/>
+      <text x="518" y="342" fill="#8c91a0" font-family="Rubik,sans-serif" font-size="13" text-anchor="middle">PAL</text>
+      <rect x="96" y="372" width="140" height="22" rx="4" fill="#2a2d36"/>
+      <text x="166" y="388" fill="#b9bdc9" font-family="Rubik,sans-serif" font-size="13" font-weight="700" text-anchor="middle">AV 1 · RGB</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+<!-- Testbild -->
+<section class="band proj" id="testbild" style="--c:var(--red)">
+ <div class="wrap">
+  <div class="head"><div><span class="tag">ROM · MIT-Lizenz</span><h2>N64 PAL Testbild</h2></div></div>
+  <div class="grid2">
+   <div>
+    <p class="lead">N64 PAL Testbild ist eine kostenlose, quelloffene Testbild-ROM für den Nintendo 64. Sie bietet 13 Testbilder, darunter Universal-Testbild, EBU-Farbbalken, Pluge, Graustufen, Schärfe-, Geometrie- und Overscan-Muster, in 240p (16 und 32 Bit) und 480i.</p>
+    <p>Ideal zum Einstellen von Röhrenfernsehern, Upscalern und RGB-Kabeln. Kreise und Gitterzellen sind auf ein 4:3-Bild berechnet und erscheinen auf einem korrekt eingestellten Fernseher rund bzw. quadratisch. Dazu gibt es eine kleine Diagnose-ROM, die bei der Fehlersuche hilft, wenn kein Bild erscheint.</p>
+    <div class="facts">
+      <div><strong>13</strong>Testbilder</div>
+      <div><strong>3</strong>Auflösungen</div>
+      <div><strong>144 KB</strong>ROM-Größe</div>
+      <div><strong>MIT</strong>Lizenz, mit Quellcode</div>
+    </div>
+    <div class="dl">
+      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/Testbild_PAL.z64">Testbild PAL.z64<small>ROM, 144 KB</small></a>
+      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/Diagnose.z64">Diagnose.z64<small>ROM, 128 KB</small></a>
+      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/testbild-2026-12-20/N64_PAL_Testbild_Quellcode.zip">Quellcode<small>ZIP mit Testbild- und Diagnose-Quellcode, 9 KB</small></a>
+    </div>
+   </div>
+   <figure><div class="shot"><img src="img/testbilder.png" alt="Übersicht der Testbilder: Universal-Testbild, Farbbalken, Graustufen, Gitter, Schärfe und Overscan" loading="lazy"></div><figcaption>Übersicht der Testbilder, aufgenommen im Emulator ares.</figcaption></figure>
+  </div>
+
+  <div class="grid2" style="margin-top:36px">
+   <div class="box">
+    <h3>Die 13 Testbilder</h3>
+    <ol>
+     <li>Universal-Testbild (Gitter, Kreis, Eckkreise, Farbbalken, Multiburst, Graustufen, RGB, Schwarz/Weiß-Sprung)</li>
+     <li>EBU-Farbbalken 75 %</li>
+     <li>Farbbalken 100 % mit Pluge (Schwarzwert)</li>
+     <li>Graustufen (11 Stufen + Verlauf)</li>
+     <li>RGB-Verläufe (Banding)</li>
+     <li>Gitter mit Punkten und Kreis (Geometrie, Konvergenz)</li>
+     <li>Schärfe: Linienpaare 1, 2, 4, 8 Pixel, vertikal und horizontal</li>
+     <li>Overscan: Rahmen bei 0 %, 5 %, 10 % plus Pixel-Lineale</li>
+     <li>bis 13. Vollflächen Weiß, Rot, Grün, Blau, Schwarz</li>
+    </ol>
+   </div>
+   <div>
+    <div class="box">
+     <h3>Steuerung (Controller 1)</h3>
+     <table class="keys"><tbody>
+      <tr><td>A / R / Kreuz rechts</td><td>nächstes Testbild</td></tr>
+      <tr><td>B / L / Kreuz links</td><td>vorheriges Testbild</td></tr>
+      <tr><td>START</td><td>Auflösung wechseln: 320×240p 16 Bit, 320×240p 32 Bit, 640×480i 16 Bit</td></tr>
+      <tr><td>Z</td><td>Info-Einblendung (erkannte Norm, Auflösung, gemessene Bildrate)</td></tr>
+     </tbody></table>
+    </div>
+    <div class="box">
+     <h3>Kein Bild?</h3>
+     <p>Zuerst <code>Diagnose.z64</code> starten. Zeigt sie ein Bild, das Testbild aber nicht, liegt der Fehler im Testbild. Sind beide schwarz, liegt es am Start der ROM (Flashcart-Einstellungen, Menü-Version, Kabel oder Fernseher). Bei manchen Aufbauten kommt beim allerersten Start nach dem Einschalten kein Signal; nach Aus/Ein läuft es.</p>
+     <p class="note" style="margin:0">Im Emulator wird ares empfohlen. ares startet die ROM als NTSC und schneidet den Overscan ab; für die Beurteilung eines Fernsehers ist die echte Konsole maßgeblich.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- Ackerglück -->
+<section class="band proj" id="ackerglueck" style="--c:var(--grn)">
+ <div class="wrap">
+  <div class="head"><div><span class="tag">Spiel · Freeware · Version 0.9.7</span><h2>Ackerglück 64</h2></div></div>
+  <div class="grid2">
+   <div>
+    <p class="lead">Ackerglück 64 ist ein kostenloses Hof- und Anbauspiel für den Nintendo 64 in echtem 3D. Acker bestellen, Radieschen bis Kürbisse ernten, Hühner halten, angeln, Kräuter sammeln, den Hof mit Zäunen und Sprinklern ausbauen und die Hofkatze streicheln.</p>
+    <p>Komplett selbst gemacht, alle Modelle, Texturen, Musik und Töne, auf Deutsch und auf echter PAL-Hardware getestet. Einfach <code>ackerglueck64.z64</code> auf ein Flashcart kopieren und losspielen.</p>
+    <div class="facts">
+      <div><strong>5</strong>Pflanzenarten</div>
+      <div><strong>~10 Min.</strong>pro Spieltag</div>
+      <div><strong>880 KB</strong>ROM-Größe</div>
+      <div><strong>PAL</strong>läuft auch auf NTSC</div>
+    </div>
+    <div class="dl">
+      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/ackerglueck64-v0.9.7/ackerglueck64.z64">ackerglueck64.z64<small>ROM, 880 KB, EEPROM 16K</small></a>
+      <a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/ackerglueck64-v0.9.7/LICENSE.txt">Nutzungsbedingungen<small>LICENSE.txt</small></a>
+    </div>
+    <p class="note">SHA-256: <code>fb1303670d4125eefafca2baa9fabb217a907b111826a96fa53dcd5b4558d593</code></p>
+   </div>
+   <div>
+    <div class="gallery" id="gal">
+      <figure><div class="shot"><img src="img/acker.png" alt="Acker mit reifen Pflanzen, Spielfigur mit Strohhut, Hühner im Hintergrund" loading="lazy"></div><figcaption>Acker mit reifen Pflanzen</figcaption></figure>
+      <figure><div class="shot"><img src="img/huehnerstall.png" alt="Hühnerstall, Marktstand mit gestreifter Markise und Spielfigur" loading="lazy"></div><figcaption>Hühnerstall, Marktstand und Figur</figcaption></figure>
+      <figure><div class="shot"><img src="img/katze.png" alt="Hof mit orangefarbener Hofkatze und blauem Wassernapf" loading="lazy"></div><figcaption>Hof mit Hofkatze und Wassernapf</figcaption></figure>
+    </div>
+    <div class="gbtn"><button type="button" id="prev" aria-label="Vorheriges Bild">‹</button><button type="button" id="next" aria-label="Nächstes Bild">›</button></div>
+   </div>
+  </div>
+
+  <div class="grid2" style="margin-top:36px">
+   <div class="box">
+    <h3>Was es zu tun gibt</h3>
+    <ul>
+     <li>Acker hacken, Samen am Marktstand kaufen, säen und jeden Tag gießen. Pflanzen wachsen nur in Nächten, in denen sie gegossen waren.</li>
+     <li>Über die Versandkiste verkaufen, jeden Morgen ein Auftrag mit Bonus am Auftragsbrett.</li>
+     <li>Werkbank: Zäune, Kompost, Sprinkler, Kräuterspray und Angel aus Steinen, Pflanzenfasern und Geld.</li>
+     <li>Hühner kaufen, füttern, Eier einsammeln. Die Hofkatze einmal am Tag streicheln.</li>
+     <li>Kräuter und Pilze sammeln, am Teich angeln (Barsch, selten Goldfisch).</li>
+     <li>Tag von 6 bis 2 Uhr, Energie, Schlafen speichert automatisch. Tageslicht von Morgen bis Nacht, eigene Musik.</li>
+    </ul>
+   </div>
+   <div>
+    <div class="box">
+     <h3>Wachstumszeit der Pflanzen</h3>
+     <div class="plants" id="plants"></div>
+    </div>
+    <div class="box">
+     <h3>Steuerung (Controller 1)</h3>
+     <table class="keys"><tbody>
+      <tr><td>Stick / Kreuz</td><td>laufen, B halten zum Rennen</td></tr>
+      <tr><td>A</td><td>benutzen, ernten, mit Haus, Kiste, Stand, Teich und Tieren interagieren</td></tr>
+      <tr><td>L / R / Z</td><td>Gegenstand wechseln</td></tr>
+      <tr><td>START</td><td>Pause mit Hilfe; dort mit Links/Rechts den Bildrand für Röhrenfernseher einstellen (0–12 %)</td></tr>
+     </tbody></table>
+    </div>
+   </div>
+  </div>
+  <div class="box" style="margin-top:4px">
+   <h3>Installation</h3>
+   <p>ROM auf die SD-Karte des Flashcarts kopieren (z. B. SummerCart64, EverDrive 64, 64drive) und im Menü starten. Liest das Flashcart den Speichertyp nicht aus der ROM, EEPROM 16K einstellen. Im Emulator ares ab Version 148 unter Settings &gt; Boot &gt; Prefer Region „PAL“ wählen; ältere Emulatoren wie Project64 oder mupen64plus bleiben bei neuen Homebrew-Spielen oft hängen.</p>
+   <p class="note" style="margin:0">Kostenlos herunterladen, spielen und unverändert weitergeben, aber nicht verkaufen. Quellcode, Grafik, Musik und Töne: alle Rechte vorbehalten. Enthält libdragon (Unlicense) und tiny3d (MIT, © 2023 Max Bebök).</p>
+  </div>
+ </div>
+</section>
+
+<!-- Patches -->
+<section class="band proj" id="patches" style="--c:#d9a400">
+ <div class="wrap">
+  <div class="head"><div><span class="tag y" style="background:var(--yel)">BPS-Patches · ohne ROM</span><h2>SRAM-Save-Patches</h2></div></div>
+  <div class="grid2">
+   <div>
+    <p class="lead">Diese Patches bauen ein virtuelles Controller Pak in zwei PAL-Spiele ein. Das Pak steckt immer in Controller 1 und speichert seine 32 KB im SRAM des Moduls, bei Emulator oder Flashcart als <code>.sra</code>-Datei. Ein echtes Controller Pak wird nicht mehr gebraucht.</p>
+    <p>Die Patches enthalten keine ROM und keinen Code der Spiele, nur die eigenen Änderungen. Man braucht eine eigene ROM-Datei des Originalspiels. Beide Patches wurden auf echter Hardware (N64 mit SummerCart64) und in mupen64plus erfolgreich getestet.</p>
+   </div>
+   <div class="box">
+    <h3>Einschränkungen</h3>
+    <ul>
+     <li>Kein Rumble Pak an Controller 1, denn dort steckt das virtuelle Pak. Controller 2 bis 4 funktionieren unverändert.</li>
+     <li>Nur für Emulator oder Flashcart, ein Originalmodul hat kein SRAM.</li>
+     <li>Nicht getestet in Project64 und ares. Rückmeldungen sind willkommen.</li>
+     <li>SF Rush schreibt einen neuen Spieler erst beim Start des ersten Rennens fest, sonst kommt „Note damaged“, wie beim Original.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="box" style="margin-top:20px">
+   <h3>Welche ROM passt? CRC32 vorher prüfen</h3>
+   <table class="crc stack">
+    <thead><tr><th>Spiel</th><th>CRC32 vorher</th><th>Format</th><th>CRC32 nachher</th><th>Patch</th></tr></thead>
+    <tbody id="crc"></tbody>
+   </table>
+   <p class="note" style="margin:12px 0 0">Die FIFA-ROM bleibt 12 MB groß. Speichertyp SRAM 256 Kbit (32 KB), im Header als Advanced Homebrew Header markiert; wird das nicht erkannt, von Hand SRAM 32K einstellen.</p>
+  </div>
+
+  <div class="dl"><a class="btn" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/sram-patches-2026-12-20/N64_SRAM-Save-Patches.zip">Alle Patches als ZIP<small>4 Patches mit HINWEIS.txt und BESCHREIBUNG.md, 9 KB</small></a></div>
+  <h3 style="margin:28px 0 12px">So wird gepatcht</h3>
+  <ol class="steps">
+   <li><b>1</b>Rom Patcher JS öffnen (<a href="https://www.marcrobledo.com/RomPatcher.js/">marcrobledo.com/RomPatcher.js</a>) oder Flips verwenden.</li>
+   <li><b>2</b>Eigene ROM auswählen und prüfen, dass die CRC32 zur Tabelle passt.</li>
+   <li><b>3</b>Den passenden <code>.bps</code>-Patch auswählen und anwenden.</li>
+   <li><b>4</b>Die gepatchte ROM im Emulator oder auf dem Flashcart starten. Beim ersten Start wird das Pak leer formatiert.</li>
+  </ol>
+
+  <details class="box" style="margin-top:20px">
+   <summary style="cursor:pointer;font-weight:700;min-height:28px">Technik für Neugierige</summary>
+   <p style="margin-top:12px">Beide Spiele nutzen dieselbe libultra-Version. Gepatcht wurden <code>__osContRamRead</code> / <code>__osContRamWrite</code> (Kanal 0 geht per PI-DMA ins SRAM bei 0x08000000), <code>__osPfsGetStatus</code> (Kanal 0 meldet immer „Pak vorhanden“) und <code>__osContGetInitData</code> (Bit „Pak eingesteckt“ für Controller 1).</p>
+   <p style="margin:0">Der neue Code steht in Funktionen, die das Spiel nicht nutzt. Bei FIFA 98 ist der Hauptcode mit EAs RefPack komprimiert; der Patch kodiert nur die betroffenen Stellen des Datenstroms neu, alles andere kommt aus der eigenen ROM.</p>
+  </details>
+
+  <div class="legal" style="margin-top:20px">
+   <h3>Rechtlicher Hinweis</h3>
+   <p>Inoffizielles Fan-Projekt, ohne Verbindung zu Nintendo, Electronic Arts, Midway oder Atari. „FIFA: Road to World Cup 98“ und „San Francisco Rush: Extreme Racing“ gehören ihren jeweiligen Rechteinhabern. ROMs werden hier nicht angeboten und nicht weitergegeben; nötig ist eine eigene, rechtmäßig erstellte Kopie.</p>
+   <p style="margin:0">Die Patches sind kostenlos und dürfen unverändert und kostenlos weitergegeben werden, Verkauf ist nicht gestattet. Nutzung auf eigene Gefahr, ohne Gewährleistung. Vorher ROM und Spielstände sichern.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="rechtliches">
+ <div class="wrap cols">
+  <div>
+   <h3>Mowobyte</h3>
+   <p>Homebrew und Patches für den Nintendo 64, alle Projekte auf einer echten PAL-Konsole mit SummerCart64 getestet.</p>
+  </div>
+  <div>
+   <h3>Marken</h3>
+   <p>„Nintendo 64“ ist eine Marke von Nintendo. Alle Projekte auf dieser Seite sind inoffizielle Fan-Projekte und stehen in keiner Verbindung zu Nintendo.</p>
+  </div>
+  <div>
+   <h3>Impressum und Kontakt</h3>
+   <p>Name und Anschrift: <span class="blank">noch eintragen</span><br>Kontakt: <span class="blank">noch eintragen</span></p>
+   <p class="note" style="color:#8f95aa">© 2026 Mowobyte</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+  const plants=[["Radieschen",3,""],["Möhre",5,""],["Tomate",6,"dann alle 3 Tage"],["Kürbis",8,""],["Erdbeere",5,"dann alle 2 Tage"]];
+  document.getElementById('plants').innerHTML=plants.map(([n,d,x])=>`<div><b>${n}</b><p><span style="width:${d*9}%"></span><em>${d} Tage${x?', '+x:''}</em></p></div>`).join('');
+  const crc=[
+    ["San Francisco Rush (PAL)","78CD03C9",".n64","3B2B4AB3","SF_Rush_PAL_SRAM-Save_n64.bps","Patch für .n64"],
+    ["San Francisco Rush (PAL)","E064962A",".z64","64E2EEE3","SF_Rush_PAL_SRAM-Save_z64.bps","Patch für .z64"],
+    ["FIFA: Road to World Cup 98 (PAL)","2D49F99A",".n64","604F108E","FIFA98_PAL_SRAM-Save_n64.bps","Patch für .n64"],
+    ["FIFA: Road to World Cup 98 (PAL)","137CB3CC",".z64","8BC5CEC4","FIFA98_PAL_SRAM-Save_z64.bps","Patch für .z64"]];
+  document.getElementById('crc').innerHTML=crc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a class="btn sm" href="https://github.com/Mowobyte/mowobyte.github.io/releases/download/sram-patches-2026-12-20/${r[4]}">${r[5]}</a></td></td></tr>`).join('');
+  const g=document.getElementById('gal');
+  const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.clientWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+</body>
+</html>
