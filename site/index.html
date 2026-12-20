@@ -99,6 +99,10 @@ th{font-weight:700}
 .lang a[aria-current]{background:#fff;color:#14161f;opacity:1!important}
 .flag{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
 .shot img{aspect-ratio:640/545;height:auto}.shot img.wide{aspect-ratio:1164/744}
+.hx{display:grid}.hx>*{grid-area:1/1;align-self:center}.ghost{visibility:hidden}
+.nl{display:inline-grid!important}.nl>span{grid-area:1/1}
+.hero .h1{font-size:clamp(38px,6vw,60px);margin-bottom:18px;font-weight:800;line-height:1.05}
+.ghost .chips .a{display:flex;align-items:center;gap:10px;background:var(--blue2);border-radius:10px;padding:10px 14px;font-weight:500;min-height:44px}.ghost .chips .a span{width:12px;height:12px;border-radius:3px}
 .legal{background:var(--panel);border-left:6px solid var(--red);border-radius:12px;padding:18px 22px}
 footer{background:#14161f;color:#cfd3e0}
 footer h3{color:#fff}
@@ -128,14 +132,14 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   <nav>
     <a class="logo" href="#top"><i><b style="background:var(--red)"></b><b style="background:var(--yel)"></b><b style="background:var(--grn)"></b><b style="background:#fff"></b></i>Mowobyte</a>
     <div class="links">
-      <a href="#testbild">Testbild</a>
+      <a class="nl" href="#testbild"><span>Testbild</span><span class="ghost" aria-hidden="true">Test pattern</span></a>
       <a href="#ackerglueck">Ackerglück 64</a>
-      <a href="#patches">SRAM-Patches</a>
-      <a href="#rechtliches">Rechtliches</a>
+      <a class="nl" href="#patches"><span>SRAM-Patches</span><span class="ghost" aria-hidden="true">SRAM patches</span></a>
       <span class="lang"><a href="./" lang="de" aria-current="page"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Deutsch</a><a href="en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#gbc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>English</a></span>
     </div>
   </nav>
   <div class="hero" id="top">
+    <div class="hx">
     <div>
       <h1>Homebrew für den Nintendo 64 in PAL</h1>
       <p>Eine Testbild-ROM zum Einstellen von Röhrenfernseher und Scaler, ein gemütliches Hofspiel in echtem 3D und Patches, die zwei Klassikern das Speichern ohne Controller Pak beibringen. Alles kostenlos, alles für Flashcarts.</p>
@@ -145,6 +149,17 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
         <a href="#ackerglueck"><span style="background:var(--grn)"></span>Ackerglück 64</a>
         <a href="#patches"><span style="background:var(--yel)"></span>SRAM-Save-Patches</a>
       </div>
+    </div>
+    <div class="ghost" aria-hidden="true">
+      <div class="h1">Nintendo 64 homebrew for PAL</div>
+      <p>A test pattern ROM for setting up CRT TVs and scalers, a cosy farming game in real 3D, and patches that let two classics save without a Controller Pak. All free, all made for flashcarts.</p>
+      <span class="tested"><b>✓</b>Tested on a real PAL N64 with SummerCart64</span>
+      <div class="chips">
+        <span class="a"><span style="background:var(--red)"></span>N64 PAL Testbild</span>
+        <span class="a"><span style="background:var(--grn)"></span>Ackerglück 64</span>
+        <span class="a"><span style="background:var(--yel)"></span>SRAM save patches</span>
+      </div>
+    </div>
     </div>
     <svg class="tv" viewBox="0 0 600 470" role="img" aria-label="Röhrenfernseher, der das N64 PAL Testbild zeigt">
       <defs>
