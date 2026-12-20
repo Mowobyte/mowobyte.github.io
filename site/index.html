@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mowobyte N64-Homebrew</title>
-<meta name="claude:search" content="Deutsche Webseite für Nintendo-64-Homebrew: eine PAL-Testbild-ROM, das Hof- und Anbauspiel Ackerglück 64 und SRAM-Save-Patches für zwei PAL-Spiele. Besucher lesen Beschreibungen, Steuerung, Installation und Lizenzen und finden Downloads. Kräftiges Blau, Rot, Gelb und Grün wie ein 90er-Jahre-Konsolenkarton, mit einem gezeichneten Röhrenfernseher, der das Testbild zeigt.">
+<meta name="description" content="Kostenlose Nintendo-64-Homebrew für PAL: eine Testbild-ROM, das Hofspiel Ackerglück 64 und SRAM-Save-Patches für zwei PAL-Spiele. Auf echter Hardware getestet.">
+<link rel="alternate" hreflang="de" href="https://mowobyte.github.io/">
+<link rel="alternate" hreflang="en" href="https://mowobyte.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -110,6 +112,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       <a href="#ackerglueck">Ackerglück 64</a>
       <a href="#patches">SRAM-Patches</a>
       <a href="#rechtliches">Rechtliches</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
     </div>
   </nav>
   <div class="hero" id="top">
@@ -352,7 +355,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     ["San Francisco Rush (PAL)","E064962A",".z64","64E2EEE3","SF_Rush_PAL_SRAM-Save_z64.bps","Patch für .z64"],
     ["FIFA: Road to World Cup 98 (PAL)","2D49F99A",".n64","604F108E","FIFA98_PAL_SRAM-Save_n64.bps","Patch für .n64"],
     ["FIFA: Road to World Cup 98 (PAL)","137CB3CC",".z64","8BC5CEC4","FIFA98_PAL_SRAM-Save_z64.bps","Patch für .z64"]];
-  document.getElementById('crc').innerHTML=crc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a download class="btn sm" href="downloads/patches/${r[4]}">${r[5]}</a></td></td></tr>`).join('');
+  document.getElementById('crc').innerHTML=crc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><a download class="btn sm" href="downloads/patches/${r[4]}">${r[5]}</a></td></tr>`).join('');
   const g=document.getElementById('gal');
   const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.clientWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   document.getElementById('prev').addEventListener('click',()=>step(-1));
