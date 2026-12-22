@@ -19,6 +19,7 @@ jobs:
     steps:
       - name: Geheimnisse vorhanden?
         id: check
+        working-directory: ${{ github.workspace }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$ADMIN_PASSWORD" ]; then
             echo "CLOUDFLARE_API_TOKEN oder COMMENTS_ADMIN_PASSWORD fehlt in den Repo-Secrets, nichts zu tun."
