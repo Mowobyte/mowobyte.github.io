@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  page TEXT NOT NULL,
+  name TEXT NOT NULL,
+  text TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'de',
+  created INTEGER NOT NULL,
+  approved INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS comments_page ON comments (page, approved, created);
+CREATE TABLE IF NOT EXISTS rate (
+  who TEXT NOT NULL,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS rate_who ON rate (who, at);

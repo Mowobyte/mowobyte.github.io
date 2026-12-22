@@ -1,0 +1,15 @@
+name = "mowobyte-comments"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mowobyte-comments"
+database_id = "__DB_ID__"
+
+[vars]
+ALLOWED_ORIGINS = "https://mowobyte.github.io"
+
+[triggers]
+crons = ["17 3 * * *"]

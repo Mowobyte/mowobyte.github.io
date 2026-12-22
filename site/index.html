@@ -115,6 +115,14 @@ th{font-weight:700}
 .nl{display:inline-grid!important}.nl>span{grid-area:1/1}
 .hero .h1{font-size:clamp(38px,6vw,60px);margin-bottom:18px;font-weight:800;line-height:1.05}
 .ghost .chips .a{display:flex;align-items:center;gap:10px;background:var(--blue2);border-radius:10px;padding:10px 14px;font-weight:500;min-height:44px}.ghost .chips .a span{width:12px;height:12px;border-radius:3px}
+.cmt{margin-top:28px;background:var(--panel);border-radius:12px;padding:20px 22px}.cmt:empty{display:none}
+.cmt-item{border-top:1px solid var(--line);padding:12px 0}.cmt-item p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+.cmt-form{display:grid;gap:6px;margin-top:16px;max-width:640px}.cmt-form label{font-weight:700;margin-top:6px}
+.cmt-form input,.cmt-form textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.cmt-form input:focus-visible,.cmt-form textarea:focus-visible{outline:3px solid var(--c);outline-offset:1px}
+.cmt-form .btn{justify-self:start;margin-top:10px;cursor:pointer;font:inherit;font-weight:700}.cmt-form .btn:disabled{opacity:.6}
+#patches .cmt-form .btn{color:#14161f}.cmt-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cmt-msg{min-height:1.5em;margin:4px 0 0;font-weight:500}
 .legal{background:var(--panel);border-left:6px solid var(--red);border-radius:12px;padding:18px 22px}
 footer{background:#14161f;color:#cfd3e0}
 footer h3{color:#fff}
@@ -254,6 +262,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     </div>
    </div>
   </div>
+  <div class="cmt" data-page="testbild"></div>
  </div>
 </section>
 
@@ -320,6 +329,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
    <p>ROM auf die SD-Karte der Flashcart kopieren (z. B. SummerCart64, EverDrive 64, 64drive) und im Menü starten. Liest die Flashcart den Speichertyp nicht aus der ROM, EEPROM 16K einstellen. Im Emulator ares ab Version 148 unter Settings &gt; Boot &gt; Prefer Region „PAL“ wählen; ältere Emulatoren wie Project64 oder mupen64plus bleiben bei neuen Homebrew-Spielen oft hängen.</p>
    <p class="note" style="margin:0">Kostenlos herunterladen, spielen und unverändert weitergeben, aber nicht verkaufen. Quellcode, Grafik, Musik und Töne: alle Rechte vorbehalten. Enthält libdragon (Unlicense) und tiny3d (MIT, © 2023 Max Bebök).</p>
   </div>
+  <div class="cmt" data-page="ackerglueck"></div>
  </div>
 </section>
 
@@ -372,6 +382,7 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
    <p>Inoffizielles Fan-Projekt, ohne Verbindung zu Nintendo, Electronic Arts, Midway oder Atari. „FIFA: Road to World Cup 98“ und „San Francisco Rush: Extreme Racing“ gehören ihren jeweiligen Rechteinhabern. ROMs werden hier nicht angeboten und nicht weitergegeben; nötig ist eine eigene, rechtmäßig erstellte Kopie.</p>
    <p style="margin:0">Die Patches sind kostenlos und dürfen unverändert und kostenlos weitergegeben werden, Verkauf ist nicht gestattet. Nutzung auf eigene Gefahr, ohne Gewährleistung. Vorher ROM und Spielstände sichern.</p>
   </div>
+  <div class="cmt" data-page="patches"></div>
  </div>
 </section>
 </main>
@@ -412,5 +423,6 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 }
 </script>
+<script src="comments.js" defer></script>
 </body>
 </html>
