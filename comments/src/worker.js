@@ -70,12 +70,22 @@ async function api(req, env, url, ctx) {
     const created = Date.now();
     const id = created.toString(36) + "-" + crypto.randomUUID().slice(0, 8);
     await env.KV.put("pending:" + id, JSON.stringify({ id, page, name, text: body, lang, created }));
-    // Push-Nachricht an den Betreiber über ntfy.sh, ohne Name und Text des Kommentars
-    if (env.NTFY_TOPIC) ctx.waitUntil(fetch("https://ntfy.sh/" + encodeURIComponent(env.NTFY_TOPIC), {
-      method: "POST",
-      headers: { Title: "Neuer Kommentar", Click: url.origin + "/admin", Tags: "speech_balloon" },
-      body: "Neuer Kommentar zu " + (PAGE_NAMES[page] || page) + " wartet auf Freigabe.",
-    }).catch(() => {}));
+    // E-Mail an den Betreiber über Resend, ohne Name und Text des Kommentars
+    if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) {
+      const where = PAGE_NAMES[page] || page;
+      const link = url.origin + "/admin";
+      ctx.waitUntil(fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Mowobyte Kommentare <onboarding@resend.dev>",
+          to: [env.NOTIFY_EMAIL],
+          subject: "Neuer Kommentar zu " + where,
+          text: "Zu " + where + " wartet ein neuer Kommentar auf Freigabe.\n\nFreigabeseite: " + link + "\n",
+          html: `<p>Zu <b>${esc(where)}</b> wartet ein neuer Kommentar auf Freigabe.</p><p><a href="${esc(link)}">Zur Freigabeseite</a></p>`,
+        }),
+      }).then((r) => { if (!r.ok) console.error("Resend", r.status); }).catch((e) => console.error(e)));
+    }
     return json({ ok: true, pending: true }, 202, h);
   }
   return json({ error: "method" }, 405, h);
