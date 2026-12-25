@@ -36,20 +36,18 @@ jobs:
       - name: Wrangler installieren
         if: steps.check.outputs.ready == 'true'
         run: npm install --no-save wrangler@4
-      - name: Datenbank anlegen oder finden
+      - name: Speicher anlegen oder finden
         if: steps.check.outputs.ready == 'true'
         run: |
-          id=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="mowobyte-comments") | .uuid')
+          find_id() { npx wrangler kv namespace list | jq -r '.[] | select(.title=="mowobyte-comments") | .id'; }
+          id=$(find_id)
           if [ -z "$id" ]; then
-            npx wrangler d1 create mowobyte-comments
-            id=$(npx wrangler d1 list --json | jq -r '.[] | select(.name=="mowobyte-comments") | .uuid')
+            npx wrangler kv namespace create mowobyte-comments
+            id=$(find_id)
           fi
           test -n "$id"
-          sed -i "s/__DB_ID__/$id/" wrangler.toml
-          echo "Datenbank: $id"
-      - name: Tabellen anlegen
-        if: steps.check.outputs.ready == 'true'
-        run: npx wrangler d1 execute mowobyte-comments --remote --file schema.sql
+          sed -i "s/__KV_ID__/$id/" wrangler.toml
+          echo "Speicher: $id"
       - name: Dienst veröffentlichen
         if: steps.check.outputs.ready == 'true'
         run: npx wrangler deploy
