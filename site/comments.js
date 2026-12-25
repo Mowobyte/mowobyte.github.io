@@ -1,6 +1,6 @@
 // Kommentarbereich unter jedem Projekt. Bleibt unsichtbar, solange API leer ist.
 {
-  const API = "";
+  const API = "https://mowobyte-comments.mowobyte.workers.dev";
   const T = {
     de: {
       title: "Kommentare", none: "Noch keine Kommentare. Schreib den ersten!", load: "Kommentare werden geladen …",
