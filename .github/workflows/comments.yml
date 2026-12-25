@@ -16,6 +16,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       ADMIN_PASSWORD: ${{ secrets.COMMENTS_ADMIN_PASSWORD }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - name: Geheimnisse vorhanden?
         id: check
@@ -54,3 +55,6 @@ jobs:
       - name: Passwort für die Freigabeseite setzen
         if: steps.check.outputs.ready == 'true'
         run: printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD
+      - name: Push-Benachrichtigung einrichten
+        if: steps.check.outputs.ready == 'true' && env.NTFY_TOPIC != ''
+        run: printf '%s' "$NTFY_TOPIC" | npx wrangler secret put NTFY_TOPIC

@@ -10,10 +10,10 @@ const RATE_WINDOW_MIN = 10; // höchstens RATE_MAX Kommentare je Besucher in die
 const RATE_MAX = 3;
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
-      if (url.pathname === "/api/comments") return await api(req, env, url);
+      if (url.pathname === "/api/comments") return await api(req, env, url, ctx);
       if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return await admin(req, env, url);
       if (url.pathname === "/") return text("Mowobyte Kommentare");
       return text("Nicht gefunden", 404);
@@ -34,7 +34,7 @@ function cors(env, req) {
   return h;
 }
 
-async function api(req, env, url) {
+async function api(req, env, url, ctx) {
   const h = cors(env, req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
 
@@ -70,6 +70,12 @@ async function api(req, env, url) {
     const created = Date.now();
     const id = created.toString(36) + "-" + crypto.randomUUID().slice(0, 8);
     await env.KV.put("pending:" + id, JSON.stringify({ id, page, name, text: body, lang, created }));
+    // Push-Nachricht an den Betreiber über ntfy.sh, ohne Name und Text des Kommentars
+    if (env.NTFY_TOPIC) ctx.waitUntil(fetch("https://ntfy.sh/" + encodeURIComponent(env.NTFY_TOPIC), {
+      method: "POST",
+      headers: { Title: "Neuer Kommentar", Click: url.origin + "/admin", Tags: "speech_balloon" },
+      body: "Neuer Kommentar zu " + (PAGE_NAMES[page] || page) + " wartet auf Freigabe.",
+    }).catch(() => {}));
     return json({ ok: true, pending: true }, 202, h);
   }
   return json({ error: "method" }, 405, h);
