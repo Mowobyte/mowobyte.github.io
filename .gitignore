@@ -1,3 +1,4 @@
-dist/
-rel/
-src/
+/dist/
+/rel/
+/src/
+node_modules/
