@@ -14,4 +14,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mowobyte.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mowobyte.github.io/"/>
   </url>
+  <url>
+    <loc>https://mowobyte.github.io/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mowobyte.github.io/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mowobyte.github.io/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mowobyte.github.io/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mowobyte.github.io/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mowobyte.github.io/en/privacy/"/>
+  </url>
 </urlset>

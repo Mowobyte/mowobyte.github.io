@@ -7,14 +7,14 @@
       fail: "Kommentare konnten gerade nicht geladen werden.", name: "Name", text: "Kommentar", send: "Kommentar senden",
       sending: "Wird gesendet …", thanks: "Danke! Dein Kommentar erscheint, sobald er freigegeben ist.",
       err: "Das hat nicht geklappt. Bitte später noch einmal versuchen.", rate: "Bitte warte ein paar Minuten, bevor du weitere Kommentare schreibst.",
-      note: "Kein Konto nötig. Kommentare erscheinen nach Freigabe. Gespeichert werden nur Name, Text und Zeitpunkt.", locale: "de-DE",
+      note: "Kein Konto nötig. Kommentare erscheinen nach Freigabe. Gespeichert werden nur Name, Text und Zeitpunkt.", locale: "de-DE", privacy: "datenschutz/", privacyLabel: "Datenschutz",
     },
     en: {
       title: "Comments", none: "No comments yet. Be the first!", load: "Loading comments …",
       fail: "Comments could not be loaded right now.", name: "Name", text: "Comment", send: "Post comment",
       sending: "Sending …", thanks: "Thanks! Your comment will appear once it has been approved.",
       err: "That didn't work. Please try again later.", rate: "Please wait a few minutes before posting more comments.",
-      note: "No account needed. Comments appear after approval. Only your name, text and the time are stored.", locale: "en-GB",
+      note: "No account needed. Comments appear after approval. Only your name, text and the time are stored.", locale: "en-GB", privacy: "privacy/", privacyLabel: "Privacy policy",
     },
   };
   const lang = document.documentElement.lang === "en" ? "en" : "de";
@@ -36,7 +36,7 @@
       el("label", { htmlFor: name.id, textContent: t.name }), name,
       el("label", { htmlFor: text.id, textContent: t.text }), text,
       el("div", { className: "cmt-trap", ariaHidden: "true" }, [trap]),
-      btn, msg, el("p", { className: "note", textContent: t.note }),
+      btn, msg, el("p", { className: "note" }, [t.note + " ", el("a", { href: t.privacy, textContent: t.privacyLabel })]),
     ]);
     box.append(el("h3", { textContent: t.title }), list, form);
 
